@@ -1,6 +1,6 @@
 // destination_id, user_id, story_id, coverImage, Title, description, Photos, sub_location, days, likes 
 import mongoose, {Schema} from "mongoose";
-import { Destination } from "./destination.model";
+import { Destination } from "./destination.model.js";
 
 const storiesSchema = new Schema({
     // userId: {

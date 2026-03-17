@@ -17,7 +17,10 @@
  *             type: object
  *             required:
  *               - name
+ *               - destinationId
  *             properties:
+ *               destinationId:
+ *                  type: string
  *               name:
  *                 type: string
  *                 example: Visit Bali
@@ -33,12 +36,19 @@
 
 /**
  * @swagger
- * /api/v1/wishlist/get-wishlist:
+ * /api/v1/wishlist/get-wishlist/{destinationId}:
  *   get:
  *     summary: Get all wishlist items
  *     tags: [Wishlist]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: destinationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Destination ID
  *     responses:
  *       200:
  *         description: Wishlist fetched successfully

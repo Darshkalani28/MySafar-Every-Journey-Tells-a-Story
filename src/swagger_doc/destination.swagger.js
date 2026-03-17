@@ -52,6 +52,8 @@
  *                     properties:
  *                       _id:
  *                         type: string
+ *                       userId:
+ *                          type: string
  *                       title:
  *                         type: string
  *                       coverImage:

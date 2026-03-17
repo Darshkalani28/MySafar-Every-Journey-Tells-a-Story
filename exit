@@ -1,0 +1,15 @@
+[33mcommit 420700dde70d80e4fb8a7a18606c863e1b522c0d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Darshkalani28 <darshkalani28@gmail.com>
+Date:   Fri Mar 13 15:33:36 2026 +0530
+
+    feat: Initialize database connection and server setup
+    
+    - Added database connection logic using mongoose in src/db/index.js.
+    - Created main server file src/index.js to set up Express and connect to the database.
+    - Implemented JWT authentication middleware in src/middlewares/auth.middleware.js.
+    - Added file upload middleware using multer in src/middlewares/multer.middleware.js.
+    - Defined Bucketlist, Destination, Stories, User, and Wishlist models in respective files under src/models.
+    - Created routes for bucketlist, destination, stories, user, and wishlist management in src/routes.
+    - Added Swagger documentation for all API endpoints in src/swagger_doc.
+    - Implemented utility classes for API error handling and response formatting in src/utils.
+    - Integrated Cloudinary for image uploads in src/utils/clodinary.js.

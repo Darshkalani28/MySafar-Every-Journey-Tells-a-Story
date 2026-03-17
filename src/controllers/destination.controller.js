@@ -8,13 +8,13 @@ import { uploadOnCloudinary } from "../utils/clodinary.js";
 const createDestination = asyncHandler( async (req, res) => {
     try {
         const {title, summary, location, startDate, endDate} = req.body;
-        
+        // const userId = 
         const coverImageLocalPath = req.files?.coverImage?.[0]?.path;
 
         const coverImage = await uploadOnCloudinary(coverImageLocalPath);
 
         const createdDestination = await Destination.create({
-            userId: req.user._id,
+            userId: req.user?._id,
             title,
             coverImage: coverImage?.url || "",
             summary,
@@ -59,7 +59,9 @@ const updateDestination = asyncHandler ( async (req, res) => {
 
 const getDestination = asyncHandler ( async (req, res) => {
     try {
-        const fetchedDestination = await Destination.find()
+        const userId= req.user?._id;
+        console.log("🚀 ~ userId:", userId)
+        const fetchedDestination = await Destination.find( { userId: req.user._id } )
 
         res.status(200).json({message: "Fetch the destination Data Successfully", fetchedDestination})
     } catch (error) {

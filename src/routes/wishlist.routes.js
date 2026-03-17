@@ -16,7 +16,7 @@ const router = Router();
  *  description: Wishlist management APIs for MySafar!
  */
 
-router.route("/wishlist/get-wishlist").get(verifyJWT, getWishlist);
+router.route("/wishlist/get-wishlist/:destinationId").get(verifyJWT, getWishlist);
 
 router.route("/wishlist/create-wishlist").post(verifyJWT, createWishlist);
 

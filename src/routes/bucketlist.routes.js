@@ -17,7 +17,7 @@ const router = Router();
  *  description: Bucketlist management APIs for MySafar!
  */
 
-router.route("/bucketlist/get-bucketlist").get(verifyJWT, getBucketlist);
+router.route("/bucketlist/get-bucketlist/:destinationId").get(verifyJWT, getBucketlist);
 
 router.route("/bucketlist/create-bucketlist").post(verifyJWT, createBucketlist);
 

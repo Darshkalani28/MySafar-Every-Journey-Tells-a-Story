@@ -7,7 +7,7 @@ import { ApiResponse } from "../utils/ApiResponse.js";
 const createStories = asyncHandler (async (req, res) => {
     try {
         // const {title, description, location, days, likes} = req.body;
-        const {title, description, location, days} = req.body;
+        const {title, description, location, days, destinationId} = req.body;
         
         const coverImageLocalPath = req.files?.coverImage?.[0]?.path;
         const coverImage = await uploadOnCloudinary(coverImageLocalPath);
@@ -20,8 +20,9 @@ const createStories = asyncHandler (async (req, res) => {
                 uploadedPhotos.push(uploaded.url);
             }
         }
-
+        
         const createdStories = await Stories.create({
+            destinationId: destinationId,
             title,
             description,
             location,
@@ -66,8 +67,10 @@ const updateStories = asyncHandler ( async (req, res) => {
 })
 
 const getStories = asyncHandler ( async(req, res) => {
+    const { destinationId } = req.params;
     try {
-        const fetchedStories = await Stories.find();
+        
+        const fetchedStories = await Stories.find( { destinationId: destinationId } );
 
         res.status(200).json({message: "Fetch the Stories Data Successfully", fetchedStories})
             

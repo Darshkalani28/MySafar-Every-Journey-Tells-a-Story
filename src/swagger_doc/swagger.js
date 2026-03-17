@@ -119,6 +119,9 @@ const options = {
               type: "string",
               example: "665fabc123456789abcd1234",
             },
+            destinationId: {
+              type: "string",
+            },
             title: {
               type: "string",
               example: "My Goa Adventure",

@@ -5,9 +5,10 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 
 const createBucketlist = asyncHandler( async (req, res) => {
     try {
-        const {itemName, qty} = req.body;
+        const {itemName, qty, destinationId} = req.body;
 
         const createdBucketlist = await Bucketlist.create({
+            destinationId: destinationId,
             itemName,
             qty
         })
@@ -48,8 +49,9 @@ const updateBucketlist = asyncHandler ( async (req, res) => {
 })
 
 const getBucketlist = asyncHandler ( async (req, res) => {
+    const { destinationId } = req.params;
     try {
-        const fetchedBucketlist = await Bucketlist.find()
+        const fetchedBucketlist = await Bucketlist.find( { destinationId: destinationId } )
 
         res.status(200).json({message: "Fetch the Bucketlist Data Successfully", fetchedBucketlist})
 

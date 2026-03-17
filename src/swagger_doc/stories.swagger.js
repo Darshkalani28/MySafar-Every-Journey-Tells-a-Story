@@ -18,7 +18,10 @@
  *             required:
  *               - title
  *               - location
+ *               - destinationId
  *             properties:
+ *               destinationId:
+ *                  type: string
  *               title:
  *                 type: string
  *                 example: My Goa Adventure
@@ -48,12 +51,19 @@
 
 /**
  * @swagger
- * /api/v1/stories/get-stories:
+ * /api/v1/stories/get-stories/{destinationId}:
  *   get:
  *     summary: Get all travel stories
  *     tags: [Stories]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: destinationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Destination ID
  *     responses:
  *       200:
  *         description: Stories fetched successfully

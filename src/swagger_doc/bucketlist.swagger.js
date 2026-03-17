@@ -18,7 +18,10 @@
  *             required:
  *               - itemName
  *               - qty
+ *               - destinationId
  *             properties:
+ *               destinationId:
+ *                  type: string
  *               itemName:
  *                 type: string
  *                 example: Backpack
@@ -34,12 +37,19 @@
 
 /**
  * @swagger
- * /api/v1/bucketlist/get-bucketlist:
+ * /api/v1/bucketlist/get-bucketlist/{destinationId}:
  *   get:
  *     summary: Get all bucketlist items
  *     tags: [Bucketlist]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: destinationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Destination ID
  *     responses:
  *       200:
  *         description: Bucketlist fetched successfully

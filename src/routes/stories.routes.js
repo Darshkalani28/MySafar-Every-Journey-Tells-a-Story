@@ -17,7 +17,7 @@ const router = Router();
  *  description: Stories management APIs for MySafar!
  */
 
-router.route("/stories/get-stories").get(verifyJWT, getStories);
+router.route("/stories/get-stories/:destinationId").get(verifyJWT, getStories);
 
 router.route("/stories/create-stories").post(
     verifyJWT,

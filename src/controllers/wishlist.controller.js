@@ -5,10 +5,10 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 
 const createWishlist = asyncHandler( async (req, res) => {
     try {
-        const {name, note} = req.body;
+        const {name, note, destinationId} = req.body;
 
         const createdWishlist = await Wishlist.create({
-            userId: req.destination._id,
+            destinationId: destinationId,
             name,
             note
         })
@@ -48,8 +48,9 @@ const updateWishlist = asyncHandler( async (req, res) => {
 })
 
 const getWishlist = asyncHandler (async (req, res) => {
+    const { destinationId } = req.params;
     try {
-        const fetchedWishlist = await Wishlist.find();
+        const fetchedWishlist = await Wishlist.find( { destinationId: destinationId } );
     
         res.status(200).json({message: "Fetch the Wishlist Data Successfully", fetchedWishlist})
 

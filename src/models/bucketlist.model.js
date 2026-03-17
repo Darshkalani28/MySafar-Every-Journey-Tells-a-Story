@@ -1,5 +1,5 @@
 import mongoose, {Schema} from "mongoose";
-import { Destination } from "./destination.model";
+import { Destination } from "./destination.model.js";
 
 const bucketListSchema = new Schema (
     {
