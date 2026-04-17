@@ -21,7 +21,7 @@ const router = Router();
  *  description: User management APIs for MySafar!
  */
 
-router.route("/user/register").post(
+router.route("/user/signup").post(
   // only one file expected, use single to simplify access
   upload.single("avatar"),
   registerUser,

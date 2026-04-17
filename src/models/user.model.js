@@ -5,19 +5,6 @@ import dotenv from "dotenv";
 dotenv.config({ path: "./.env" });
 const userSchema = new Schema(
   {
-    // it can be include in our project
-    // username: {
-    //     type: String,
-    //     required: true,
-    //     unique: true,
-    //     index: true,
-    //     trim: true,
-    //     lowercase: true,
-    // }
-    //  check id for models and for null values
-    // userId: {
-    //     type:
-    // },
     fullname: {
       type: String,
       required: true,
@@ -40,7 +27,6 @@ const userSchema = new Schema(
     },
     contact: {
       type: Number,
-      required: true,
     },
     refreshToken: {
       type: String,
