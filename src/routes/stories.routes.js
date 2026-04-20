@@ -5,6 +5,7 @@ import {
   updateStories,
   deleteStories,
   getStories,
+  getAllStories
 } from "../controllers/stories.controller.js";
 import { verifyJWT } from "../middlewares/auth.middleware.js";
 
@@ -18,6 +19,7 @@ const router = Router();
  */
 
 router.route("/stories/get-stories/:destinationId").get(verifyJWT, getStories);
+router.route("/stories/get-all-stories").get(verifyJWT, getAllStories);
 
 router.route("/stories/create-stories").post(
   verifyJWT,

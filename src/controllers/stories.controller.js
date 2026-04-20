@@ -80,6 +80,19 @@ const getStories = asyncHandler(async (req, res) => {
   }
 });
 
+const getAllStories = asyncHandler(async (req, res) => {
+  try {
+    const fetchedAllStories = await Stories.find();
+
+    res
+      .status(200)
+      .json({ message: "Fetch the Stories Data Successfully", fetchedAllStories });
+  } catch (error) {
+    console.log("🚀 ~ error:", error);
+    res.status(500).json("Something went wrong in Fetching Stories!");
+  }
+});
+
 const deleteStories = asyncHandler(async (req, res) => {
   const storiesId = req.params.storiesId;
   try {
@@ -93,4 +106,4 @@ const deleteStories = asyncHandler(async (req, res) => {
 });
 
 
-export { createStories, updateStories, getStories, deleteStories };
+export { createStories, updateStories, getStories, getAllStories, deleteStories };
